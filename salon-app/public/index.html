@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fancis Salón — Agenda y Gestión</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-screen" class="screen">
+  <div class="login-card">
+    <h1> Fancis Salón</h1>
+    <p class="subtitle" id="login-portal-subtitle">Agenda de citas y gestión del salón</p>
+    <form id="login-form">
+      <label>Correo</label>
+      <input type="email" id="login-email" required />
+      <label>Contraseña</label>
+      <input type="password" id="login-password" required />
+      <button type="submit">Entrar</button>
+      <p id="login-error" class="error"></p>
+    </form>
+    <button id="admin-toggle-btn" class="link-btn admin-toggle"> Entrar como administrador</button>
+    <p class="hint" id="login-hint">Ingresa tu correo y contraseña.</p>
+  </div>
+</div>
+
+<div id="app-screen" class="screen hidden">
+  <header class="topbar">
+    <h1>Fancis Salón</h1>
+    <div class="user-info">
+      <span id="user-role-badge" class="role-badge"></span>
+      <span id="user-name"></span>
+      <button id="logout-btn" class="link-btn">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">Hoy</button>
+    <button class="tab-btn" data-tab="citas">Agenda</button>
+    <button class="tab-btn" data-tab="clientas">Clientas</button>
+    <button class="tab-btn" data-tab="servicios">Servicios</button>
+    <button class="tab-btn" data-tab="estilistas">Estilistas</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="tab-content active">
+      <h2>Resumen de hoy</h2>
+      <div class="cards" id="dashboard-cards"></div>
+    </section>
+
+    <section id="tab-citas" class="tab-content">
+      <div class="section-header">
+        <h2>Agenda de Citas</h2>
+        <button id="new-cita-btn" class="primary-btn">+ Agendar cita</button>
+      </div>
+      <input type="date" id="citas-fecha" />
+      <table id="citas-table">
+        <thead>
+          <tr><th>Hora</th><th>Clienta</th><th>Servicio</th><th>Estilista</th><th>Precio</th><th>Depósito</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-clientas" class="tab-content">
+      <div class="section-header">
+        <h2>Clientas</h2>
+      </div>
+      <div class="toolbar">
+        <button id="clienta-agregar-btn" class="primary-btn">Agregar</button>
+        <button id="clienta-editar-btn" class="secondary-btn" disabled>Editar</button>
+        <button id="clienta-eliminar-btn" class="secondary-btn danger-btn" disabled>Eliminar</button>
+      </div>
+      <input type="text" id="clienta-search" placeholder="Buscar por nombre o teléfono..." />
+      <table id="clientas-table">
+        <thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Notas</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-servicios" class="tab-content">
+      <div class="section-header">
+        <h2>Catálogo de Servicios</h2>
+      </div>
+      <div class="toolbar">
+        <button id="servicio-agregar-btn" class="primary-btn">Agregar</button>
+        <button id="servicio-editar-btn" class="secondary-btn" disabled>Editar</button>
+        <button id="servicio-eliminar-btn" class="secondary-btn danger-btn" disabled>Eliminar</button>
+      </div>
+      <table id="servicios-table">
+        <thead><tr><th>Servicio</th><th>Categoría</th><th>Duración</th><th>Precio</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-estilistas" class="tab-content">
+      <div class="section-header">
+        <h2>Estilistas</h2>
+      </div>
+      <div class="toolbar">
+        <button id="estilista-agregar-btn" class="primary-btn">Agregar</button>
+        <button id="estilista-editar-btn" class="secondary-btn" disabled>Editar</button>
+        <button id="estilista-eliminar-btn" class="secondary-btn danger-btn" disabled>Eliminar</button>
+      </div>
+      <table id="estilistas-table">
+        <thead><tr><th>Nombre</th><th>Especialidad</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title"></h3>
+      <button id="modal-close" class="link-btn">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

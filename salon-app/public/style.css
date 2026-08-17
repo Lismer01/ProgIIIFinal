@@ -1,0 +1,163 @@
+:root {
+  --primary: #B5495B;
+  --primary-dark: #7A2E3D;
+  --bg: #FBF4F1;
+  --card-bg: #FFFFFF;
+  --border: #EEDDD8;
+  --text: #2B1F22;
+  --text-muted: #8A7A76;
+  --success: #1E8E5A;
+  --danger: #C0392B;
+  --warning: #B7791F;
+  --radius: 12px;
+}
+
+body { font-family: "Segoe UI", "Poppins", Calibri, sans-serif; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Calibri, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Login ---------- */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+.login-card {
+  background: var(--card-bg);
+  padding: 2.5rem 2.5rem 2rem;
+  border-radius: var(--radius);
+  width: 340px;
+  box-shadow: 0 20px 50px rgba(122,46,61,0.3);
+  text-align: center;
+}
+.login-card h1 { margin: 0 0 0.2rem; color: var(--primary-dark); }
+.subtitle { color: var(--text-muted); margin: 0 0 1.5rem; font-size: 0.9rem; }
+.login-card form { text-align: left; }
+.login-card label { display: block; font-size: 0.85rem; margin: 0.8rem 0 0.3rem; color: var(--text-muted); }
+.login-card input {
+  width: 100%; padding: 0.6rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 0.95rem;
+}
+.login-card button {
+  width: 100%; margin-top: 1.4rem; padding: 0.7rem; border: none;
+  background: var(--primary); color: white; border-radius: 6px;
+  font-size: 1rem; cursor: pointer; transition: background 0.15s;
+}
+.login-card button:hover { background: var(--primary-dark); }
+.error { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; margin-top: 0.6rem; }
+.hint { color: var(--text-muted); font-size: 0.78rem; margin-top: 1rem; }
+
+/* ---------- App shell ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--primary-dark); color: white; padding: 0.9rem 1.6rem;
+}
+.topbar h1 { margin: 0; font-size: 1.3rem; }
+.user-info { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; }
+.link-btn { background: none; border: none; color: inherit; cursor: pointer; text-decoration: underline; font-size: 0.9rem; }
+
+.tabs { display: flex; background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 0 1rem; }
+.tab-btn {
+  background: none; border: none; padding: 0.9rem 1.2rem; font-size: 0.95rem;
+  cursor: pointer; color: var(--text-muted); border-bottom: 3px solid transparent;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.6rem; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+h2 { color: var(--primary-dark); margin-top: 0; }
+
+.primary-btn {
+  background: var(--primary); color: white; border: none; padding: 0.55rem 1.1rem;
+  border-radius: 6px; cursor: pointer; font-size: 0.9rem;
+}
+.primary-btn:hover { background: var(--primary-dark); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--card-bg); border-radius: var(--radius); padding: 1.2rem;
+  border: 1px solid var(--border);
+}
+.card .value { font-size: 1.9rem; font-weight: 700; color: var(--primary-dark); }
+.card .label { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem; }
+
+#clienta-search, #citas-fecha {
+  width: 100%; padding: 0.6rem 0.8rem; margin-bottom: 1rem;
+  border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem;
+  background: white;
+}
+
+.badge.completada { background: #D4EDDA; color: var(--success); }
+.badge.agendada { background: #FCE8EC; color: var(--primary-dark); }
+.badge.cancelada { background: #EFEFEF; color: var(--text-muted); }
+
+table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { background: var(--primary-dark); color: white; font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+
+.badge { padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+.badge.activo { background: #FFF3CD; color: var(--warning); }
+.badge.devuelto { background: #D4EDDA; color: var(--success); }
+.badge.vencido { background: #F8D7DA; color: var(--danger); }
+
+.action-btn { background: none; border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 5px; cursor: pointer; font-size: 0.8rem; margin-right: 0.3rem; }
+.action-btn:hover { background: var(--bg); }
+.action-btn.danger { color: var(--danger); border-color: var(--danger); }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modal { background: white; border-radius: var(--radius); width: 420px; max-width: 90vw; padding: 1.4rem; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.modal-header h3 { margin: 0; color: var(--primary-dark); }
+#modal-body label { display: block; font-size: 0.85rem; color: var(--text-muted); margin: 0.7rem 0 0.3rem; }
+#modal-body input, #modal-body select {
+  width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem;
+}
+.modal-actions { margin-top: 1.4rem; display: flex; justify-content: flex-end; gap: 0.6rem; }
+.secondary-btn { background: var(--bg); border: 1px solid var(--border); padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; }
+
+.hint-inline { color: var(--text-muted); font-size: 0.72rem; font-style: italic; }
+
+/* ---------- Toolbar (select-then-act pattern) ---------- */
+.toolbar { display: flex; gap: 0.6rem; margin-bottom: 0.9rem; }
+.toolbar button:disabled { opacity: 0.45; cursor: not-allowed; }
+.danger-btn { color: var(--danger); border-color: var(--danger); }
+.danger-btn:hover:not(:disabled) { background: #FCEBEA; }
+
+table tbody tr[data-selectable] { cursor: pointer; }
+table tbody tr[data-selectable]:hover { background: var(--bg); }
+table tbody tr.row-selected { background: #FCE8EC; }
+table tbody tr.row-selected:hover { background: #FADCE2; }
+
+/* ---------- Atajo de administradora en el login ---------- */
+.login-card .admin-toggle {
+  display: block; width: 100%; text-align: center; margin: 1rem 0 0;
+  padding: 0.5rem; background: none; color: var(--primary); font-size: 0.85rem;
+  text-decoration: none; font-weight: 600;
+  appearance: none; -webkit-appearance: none; border: none; box-shadow: none;
+}
+.login-card .admin-toggle:hover { text-decoration: underline; }
+.login-card .admin-toggle:focus { outline: 2px solid var(--primary); outline-offset: 2px; background: none; }
+
+.role-badge {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 0.2rem 0.55rem; border-radius: 20px; background: rgba(255,255,255,0.15); color: white;
+}
