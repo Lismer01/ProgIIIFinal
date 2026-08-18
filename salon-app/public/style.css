@@ -161,3 +161,5 @@ table tbody tr.row-selected:hover { background: #FADCE2; }
   font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
   padding: 0.2rem 0.55rem; border-radius: 20px; background: rgba(255,255,255,0.15); color: white;
 }
+
+.empty-row td { text-align: center; color: var(--text-muted); font-style: italic; padding: 1.5rem !important; }

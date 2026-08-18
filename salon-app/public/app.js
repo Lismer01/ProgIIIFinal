@@ -52,7 +52,7 @@ document.getElementById("admin-toggle-btn").addEventListener("click", () => {
   } else {
     subtitle.textContent = "Agenda de citas y gestión del salón";
     hint.textContent = "Ingresa tu correo y contraseña.";
-    toggleBtn.textContent = "Entrar como administrador";
+    toggleBtn.textContent = "🔑 Entrar como administradora";
   }
 });
 
@@ -159,6 +159,15 @@ async function loadCitas() {
   const fecha = document.getElementById("citas-fecha").value;
   const citas = await api(`/api/citas${fecha ? `?fecha=${fecha}` : ""}`);
   const isAdmin = currentUser && currentUser.role === "admin";
+
+  if (citas.length === 0) {
+    document.querySelector("#citas-table tbody").innerHTML = `
+      <tr class="empty-row">
+        <td colspan="8">No hay citas registradas este día.</td>
+      </tr>`;
+    return;
+  }
+
   document.querySelector("#citas-table tbody").innerHTML = citas
     .map(
       (c) => `
@@ -500,5 +509,5 @@ function openModal(title, bodyHtml, onSave) {
 }
 
 function closeModal() {
-  document.getElementById("modal-overlay").classList.add("hidden");
+ document.getElementById("modal-overlay").classList.add("hidden");
 }
