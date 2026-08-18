@@ -266,6 +266,11 @@ app.post("/api/citas", requireAuth, (req, res) => {
 app.post("/api/citas/:id/completar", requireAuth, (req, res) => {
   const cita = db.prepare("SELECT * FROM citas WHERE id=?").get(req.params.id);
   if (!cita) return res.status(404).json({ error: "Cita no encontrada" });
+  if (cita.estado !== "agendada") {
+    return res.status(400).json({
+      error: `Solo una cita en estado "agendada" puede marcarse como completada (esta está "${cita.estado}").`,
+    });
+  }
   db.prepare("UPDATE citas SET estado='completada' WHERE id=?").run(req.params.id);
   res.json({ ok: true });
 });
@@ -306,6 +311,32 @@ app.get("/api/dashboard", requireAuth, (req, res) => {
     depositosRetenidos,
     servicioTop: servicioTop ? servicioTop.nombre : "-",
   });
+});
+
+// Resumen agrupado por día (para ver el historial, no solo el día de hoy)
+app.get("/api/dashboard/historial", requireAuth, (req, res) => {
+  const { desde, hasta } = req.query;
+  let sql = `SELECT
+       fecha,
+       SUM(CASE WHEN estado != 'cancelada' THEN 1 ELSE 0 END) AS citas,
+       SUM(CASE WHEN estado = 'completada' THEN precio_final ELSE 0 END) AS ingresos,
+       SUM(CASE WHEN estado = 'cancelada' THEN deposito_monto ELSE 0 END) AS depositosRetenidos
+     FROM citas`;
+  const params = [];
+  const condiciones = [];
+  if (desde) {
+    condiciones.push("fecha >= ?");
+    params.push(desde);
+  }
+  if (hasta) {
+    condiciones.push("fecha <= ?");
+    params.push(hasta);
+  }
+  if (condiciones.length) sql += " WHERE " + condiciones.join(" AND ");
+  sql += " GROUP BY fecha ORDER BY fecha DESC";
+
+  const filas = db.prepare(sql).all(...params);
+  res.json(filas);
 });
 
 app.listen(PORT, () => {

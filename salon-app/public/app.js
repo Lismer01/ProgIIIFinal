@@ -84,6 +84,7 @@ function setupTabs() {
       btn.classList.add("active");
       document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
       if (btn.dataset.tab === "dashboard") loadDashboard();
+      if (btn.dataset.tab === "historial") loadHistorial();
       if (btn.dataset.tab === "citas") loadCitas();
       if (btn.dataset.tab === "clientas") loadClientas();
       if (btn.dataset.tab === "servicios") loadServicios();
@@ -147,12 +148,117 @@ async function loadDashboard() {
     { label: "Citas pendientes", value: d.citasPendientes },
     { label: "Clientas registradas", value: d.totalClientas },
     { label: "Servicio más pedido", value: d.servicioTop },
-    { label: "Depósitos retenidos (cancelaciones)", value: money(d.depositosRetenidos) },
+    { label: "Depósitos no reembolsables (cancelaciones)", value: money(d.depositosRetenidos) },
   ];
   document.getElementById("dashboard-cards").innerHTML = cards
     .map((c) => `<div class="card"><div class="value">${c.value}</div><div class="label">${c.label}</div></div>`)
     .join("");
 }
+
+const historialExpandido = new Set();
+
+async function loadHistorial() {
+  const desde = document.getElementById("historial-desde").value;
+  const hasta = document.getElementById("historial-hasta").value;
+  const params = new URLSearchParams();
+  if (desde) params.set("desde", desde);
+  if (hasta) params.set("hasta", hasta);
+  const qs = params.toString() ? `?${params.toString()}` : "";
+  const dias = await api(`/api/dashboard/historial${qs}`);
+
+  if (dias.length === 0) {
+    document.querySelector("#historial-table tbody").innerHTML = `
+      <tr class="empty-row"><td colspan="5">No hay citas registradas.</td></tr>`;
+    document.querySelector("#historial-table tfoot").innerHTML = "";
+    return;
+  }
+
+  document.querySelector("#historial-table tbody").innerHTML = dias
+    .map((d) => {
+      const expandido = historialExpandido.has(d.fecha);
+      return `
+    <tr class="historial-row" onclick="toggleHistorialDia('${d.fecha}')">
+      <td class="expand-icon">${expandido ? "▾" : "▸"}</td>
+      <td>${d.fecha}</td>
+      <td>${d.citas}</td>
+      <td>${money(d.ingresos)}</td>
+      <td>${money(d.depositosRetenidos)}</td>
+    </tr>
+    <tr class="historial-detail-row ${expandido ? "" : "hidden"}" id="historial-detail-${d.fecha}">
+      <td colspan="5"><div class="historial-detail-content">Cargando...</div></td>
+    </tr>`;
+    })
+    .join("");
+
+  const totalCitas = dias.reduce((sum, d) => sum + d.citas, 0);
+  const totalVendido = dias.reduce((sum, d) => sum + d.ingresos, 0);
+  const totalDepositos = dias.reduce((sum, d) => sum + d.depositosRetenidos, 0);
+  document.querySelector("#historial-table tfoot").innerHTML = `
+    <tr class="historial-total-row">
+      <td></td>
+      <td>Total del período</td>
+      <td>${totalCitas}</td>
+      <td>${money(totalVendido)}</td>
+      <td>${money(totalDepositos)}</td>
+    </tr>`;
+
+  // Carga el detalle de los días que ya estaban expandidos (por ejemplo, tras recargar el filtro)
+  for (const fecha of historialExpandido) {
+    if (dias.some((d) => d.fecha === fecha)) await cargarDetalleDia(fecha);
+  }
+}
+
+async function toggleHistorialDia(fecha) {
+  const fila = document.getElementById(`historial-detail-${fecha}`);
+  const icono = fila.previousElementSibling.querySelector(".expand-icon");
+  if (historialExpandido.has(fecha)) {
+    historialExpandido.delete(fecha);
+    fila.classList.add("hidden");
+    icono.textContent = "▸";
+  } else {
+    historialExpandido.add(fecha);
+    fila.classList.remove("hidden");
+    icono.textContent = "▾";
+    await cargarDetalleDia(fecha);
+  }
+}
+
+async function cargarDetalleDia(fecha) {
+  const citas = await api(`/api/citas?fecha=${fecha}`);
+  const contenedor = document.querySelector(`#historial-detail-${fecha} .historial-detail-content`);
+  if (!contenedor) return;
+  if (citas.length === 0) {
+    contenedor.innerHTML = `<p class="hint-inline">Sin citas ese día.</p>`;
+    return;
+  }
+  contenedor.innerHTML = `
+    <table class="historial-detail-table">
+      <thead><tr><th>Hora</th><th>Clienta</th><th>Servicio</th><th>Estilista</th><th>Precio</th><th>Estado</th></tr></thead>
+      <tbody>
+        ${citas
+          .map(
+            (c) => `
+          <tr>
+            <td>${c.hora_inicio} - ${c.hora_fin}</td>
+            <td>${c.clienta_name}</td>
+            <td>${c.servicio_nombre}</td>
+            <td>${c.estilista_name}</td>
+            <td>${money(c.precio_final)}</td>
+            <td><span class="badge ${c.estado}">${c.estado}</span></td>
+          </tr>`
+          )
+          .join("")}
+      </tbody>
+    </table>`;
+}
+
+document.getElementById("historial-desde").addEventListener("change", loadHistorial);
+document.getElementById("historial-hasta").addEventListener("change", loadHistorial);
+document.getElementById("historial-limpiar-btn").addEventListener("click", () => {
+  document.getElementById("historial-desde").value = "";
+  document.getElementById("historial-hasta").value = "";
+  loadHistorial();
+});
 
 // ---------- Citas ----------
 async function loadCitas() {
@@ -509,5 +615,5 @@ function openModal(title, bodyHtml, onSave) {
 }
 
 function closeModal() {
- document.getElementById("modal-overlay").classList.add("hidden");
+  document.getElementById("modal-overlay").classList.add("hidden");
 }

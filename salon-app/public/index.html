@@ -10,7 +10,7 @@
 
 <div id="login-screen" class="screen">
   <div class="login-card">
-    <h1> Fancis Salón</h1>
+    <h1>Fancis Salón</h1>
     <p class="subtitle" id="login-portal-subtitle">Agenda de citas y gestión del salón</p>
     <form id="login-form">
       <label>Correo</label>
@@ -20,7 +20,7 @@
       <button type="submit">Entrar</button>
       <p id="login-error" class="error"></p>
     </form>
-    <button id="admin-toggle-btn" class="link-btn admin-toggle"> Entrar como administrador</button>
+    <button id="admin-toggle-btn" class="link-btn admin-toggle">Entrar como administradora</button>
     <p class="hint" id="login-hint">Ingresa tu correo y contraseña.</p>
   </div>
 </div>
@@ -37,6 +37,7 @@
 
   <nav class="tabs">
     <button class="tab-btn active" data-tab="dashboard">Hoy</button>
+    <button class="tab-btn" data-tab="historial">Historial</button>
     <button class="tab-btn" data-tab="citas">Agenda</button>
     <button class="tab-btn" data-tab="clientas">Clientas</button>
     <button class="tab-btn" data-tab="servicios">Servicios</button>
@@ -47,6 +48,20 @@
     <section id="tab-dashboard" class="tab-content active">
       <h2>Resumen de hoy</h2>
       <div class="cards" id="dashboard-cards"></div>
+    </section>
+
+    <section id="tab-historial" class="tab-content">
+      <h2>Historial por día</h2>
+      <div class="date-range">
+        <label>Desde <input type="date" id="historial-desde" /></label>
+        <label>Hasta <input type="date" id="historial-hasta" /></label>
+        <button id="historial-limpiar-btn" class="secondary-btn">Ver todo</button>
+      </div>
+      <table id="historial-table">
+        <thead><tr><th></th><th>Fecha</th><th>Citas</th><th>Ingresos</th><th>Depósitos no reembolsables</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
     </section>
 
     <section id="tab-citas" class="tab-content">

@@ -163,3 +163,26 @@ table tbody tr.row-selected:hover { background: #FADCE2; }
 }
 
 .empty-row td { text-align: center; color: var(--text-muted); font-style: italic; padding: 1.5rem !important; }
+
+/* ---------- Historial por día ---------- */
+.date-range { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.date-range label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--text-muted); }
+.date-range input { padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
+
+.historial-row { cursor: pointer; }
+.historial-row:hover { background: var(--bg); }
+.expand-icon { width: 24px; text-align: center; color: var(--primary); font-size: 0.8rem; }
+.historial-detail-row td { background: #FBF4F1; padding: 0 !important; }
+.historial-detail-row.hidden { display: none; }
+.historial-detail-content { padding: 1rem 1.5rem; }
+.historial-detail-table { width: 100%; }
+.historial-detail-table th {
+  background: none; color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase;
+  border-bottom: 1px solid var(--border); padding: 0.4rem 0.6rem;
+}
+.historial-detail-table td { padding: 0.5rem 0.6rem; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+.historial-detail-table tr:last-child td { border-bottom: none; }
+
+.historial-total-row td {
+  font-weight: 700; background: #FCE8EC; border-top: 2px solid var(--primary);
+}
